@@ -1,0 +1,140 @@
+{
+  "dataset": "UCI Iranian Churn",
+  "sha256": "90d5fb6bd1630cd4de4b4d28fcf8b4cb92a8f6ab7484605b0799d47386f7dbe1",
+  "rows": 3150,
+  "churn_rate": 0.1571,
+  "unique_feature_patterns": 2785,
+  "seed": 42,
+  "splits": {
+    "train": {
+      "rows": 1884,
+      "positives": 305
+    },
+    "validation": {
+      "rows": 640,
+      "positives": 90
+    },
+    "test": {
+      "rows": 626,
+      "positives": 100
+    }
+  },
+  "selection_metric": "validation average precision",
+  "threshold_objective": "validation F2",
+  "validation_at_0_5": {
+    "baseline": {
+      "roc_auc": 0.5,
+      "average_precision": 0.1406,
+      "accuracy": 0.8594,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "f2": 0.0,
+      "brier_score": 0.1213,
+      "confusion_matrix": [
+        [
+          550,
+          0
+        ],
+        [
+          90,
+          0
+        ]
+      ]
+    },
+    "logistic_regression": {
+      "roc_auc": 0.9389,
+      "average_precision": 0.783,
+      "accuracy": 0.8453,
+      "precision": 0.4724,
+      "recall": 0.8556,
+      "f1": 0.6087,
+      "f2": 0.7361,
+      "brier_score": 0.1001,
+      "confusion_matrix": [
+        [
+          464,
+          86
+        ],
+        [
+          13,
+          77
+        ]
+      ]
+    },
+    "random_forest": {
+      "roc_auc": 0.9742,
+      "average_precision": 0.8821,
+      "accuracy": 0.9422,
+      "precision": 0.7978,
+      "recall": 0.7889,
+      "f1": 0.7933,
+      "f2": 0.7906,
+      "brier_score": 0.0432,
+      "confusion_matrix": [
+        [
+          532,
+          18
+        ],
+        [
+          19,
+          71
+        ]
+      ]
+    }
+  },
+  "selected_model": "random_forest",
+  "threshold": 0.33,
+  "test": {
+    "roc_auc": 0.9669,
+    "average_precision": 0.8401,
+    "accuracy": 0.9185,
+    "precision": 0.6763,
+    "recall": 0.94,
+    "f1": 0.7866,
+    "f2": 0.872,
+    "brier_score": 0.0539,
+    "confusion_matrix": [
+      [
+        481,
+        45
+      ],
+      [
+        6,
+        94
+      ]
+    ]
+  },
+  "test_baseline": {
+    "roc_auc": 0.5,
+    "average_precision": 0.1597,
+    "accuracy": 0.8403,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "f2": 0.0,
+    "brier_score": 0.1342,
+    "confusion_matrix": [
+      [
+        526,
+        0
+      ],
+      [
+        100,
+        0
+      ]
+    ]
+  },
+  "sklearn_version": "1.6.1",
+  "features": [
+    "call_failures",
+    "complaint",
+    "subscription_months",
+    "charge_band",
+    "call_seconds",
+    "call_count",
+    "sms_count",
+    "distinct_numbers",
+    "tariff_plan"
+  ]
+}
