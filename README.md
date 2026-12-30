@@ -11,7 +11,9 @@ telecom activity into a risk score and a review flag. It compares models
 against a majority baseline, measures the rare positive class, and serves
 predictions through a tested API and responsive dashboard.
 
-![Measured holdout evaluation](reports/evaluation.svg)
+![Actual dashboard screenshot with a sample prediction](reports/dashboard.png)
+
+[View measured holdout chart](reports/evaluation.svg).
 
 ## Measured results
 
@@ -108,7 +110,7 @@ churn/        Shared schema, training and inference service
 data/         Original licensed CSV and dataset attribution
 web/          Dashboard
 tests/        API, input schema and evaluation checks
-reports/      evaluation, model card, interview guide and chart
+reports/      evaluation, model card, interview guide and screenshot
 .github/      Automated verification workflow
 Dockerfile    Container build
 ```
