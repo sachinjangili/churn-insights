@@ -20,5 +20,15 @@ jobs:
       - run: docker build -t churn-insights .
       - run: |
           docker run -d --name churn -p 127.0.0.1:8000:8000 churn-insights
-          curl --retry 15 --retry-connrefused --retry-delay 2 --fail http://127.0.0.1:8000/health
-          docker rm -f churn
+          trap 'docker logs churn; docker rm -f churn' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --show-error --max-time 3 http://127.0.0.1:8000/health; then
+              break
+            fi
+            sleep 2
+          done
+          curl --fail --silent --show-error http://127.0.0.1:8000/health
+          curl --fail --silent --show-error -X POST http://127.0.0.1:8000/predict \
+            -H 'Content-Type: application/json' \
+            -d '{"call_failures":8,"complaint":1,"subscription_months":22,"charge_band":0,"call_seconds":120,"call_count":2,"sms_count":0,"distinct_numbers":2,"tariff_plan":1}' \
+            | python -c 'import json,sys; assert json.load(sys.stdin)["flag_for_review"] is True' 
